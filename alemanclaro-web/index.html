@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261228f" />
+  <link rel="stylesheet" href="styles.css?v=20261228g" />
 </head>
 <body>
   <header class="site-header">
@@ -71,6 +71,21 @@
     </div>
   </header>
 
+  <div class="page-ad-shell">
+    <aside class="ad-rail ad-rail-left" data-i18n-aria="ads.leftAria" aria-label="Espacio publicitario lateral izquierdo">
+      <div class="ad-slot ad-slot-sky" id="adSlotLeft" data-ad-slot="left-skyscraper">
+        <span class="ad-badge" data-i18n="ads.label">Publicidad</span>
+        <div class="ad-placeholder">
+          <span class="ad-size-tag">160 × 600</span>
+          <strong class="ad-slot-title" data-i18n="ads.skyTitle">Espacio lateral</strong>
+          <p class="ad-slot-desc" data-i18n="ads.skyDesc">Reservado para AdSense o patrocinio educativo. Ayuda a mantener gratis el diccionario.</p>
+          <a href="#recursos-pro" class="btn-link ad-fallback-link" data-i18n="ads.fallbackLink">O apoya con un kit (2 €)</a>
+        </div>
+        <!-- Pegar aquí código <ins class="adsbygoogle" ...></ins> cuando se active la red publicitaria -->
+      </div>
+    </aside>
+
+    <div class="page-main-col">
   <main>
     <!-- Hero asimétrico con buscador protagonista -->
     <section class="hero">
@@ -492,6 +507,23 @@
       </div>
     </section>
 
+    <!-- Espacio publicitario responsive en móvil y tablet (oculto cuando hay laterales) -->
+    <div class="ad-mobile-band" data-i18n-aria="ads.mobileAria" aria-label="Espacio publicitario adaptado a móvil">
+      <div class="container">
+        <div class="ad-slot ad-slot-banner" id="adSlotMobile" data-ad-slot="mobile-banner">
+          <span class="ad-badge" data-i18n="ads.label">Publicidad</span>
+          <div class="ad-placeholder ad-placeholder-row">
+            <div>
+              <span class="ad-size-tag">320 × 100 / 728 × 90</span>
+              <p class="ad-slot-desc" data-i18n="ads.bannerDesc">Espacio para banner adaptado (AdSense / patrocinio) para mantener gratis la web.</p>
+            </div>
+            <a href="#recursos-pro" class="btn btn-ghost ad-fallback-btn" data-i18n="ads.fallbackLink">O apoya con un kit (2 €)</a>
+          </div>
+          <!-- Pegar aquí código responsive de AdSense para móvil/tablet -->
+        </div>
+      </div>
+    </div>
+
     <!-- Tabla rápida de gramática visual -->
     <section class="section" id="gramatica">
       <div class="container">
@@ -737,6 +769,21 @@
       </div>
     </section>
   </main>
+    </div>
+
+    <aside class="ad-rail ad-rail-right" data-i18n-aria="ads.rightAria" aria-label="Espacio publicitario lateral derecho">
+      <div class="ad-slot ad-slot-sky" id="adSlotRight" data-ad-slot="right-skyscraper">
+        <span class="ad-badge" data-i18n="ads.label">Publicidad</span>
+        <div class="ad-placeholder">
+          <span class="ad-size-tag">160 × 600</span>
+          <strong class="ad-slot-title" data-i18n="ads.skyTitle">Espacio lateral</strong>
+          <p class="ad-slot-desc" data-i18n="ads.skyDesc">Reservado para AdSense o patrocinio educativo. Ayuda a mantener gratis el diccionario.</p>
+          <a href="#recursos-pro" class="btn-link ad-fallback-link" data-i18n="ads.fallbackLink">O apoya con un kit (2 €)</a>
+        </div>
+        <!-- Pegar aquí código <ins class="adsbygoogle" ...></ins> cuando se active la red publicitaria -->
+      </div>
+    </aside>
+  </div>
 
   <footer class="site-footer">
     <div class="container footer-inner">
@@ -756,7 +803,7 @@
     </div>
   </footer>
 
-  <script src="i18n.js?v=20261228b" defer></script>
+  <script src="i18n.js?v=20261228c" defer></script>
   <script src="app.js?v=20261228e" defer></script>
 </body>
 </html>

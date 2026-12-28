@@ -299,6 +299,16 @@
         tagline: 'Alemán práctico para hispanohablantes · A1 a B1',
         kits: 'Kits offline'
       },
+      ads: {
+        label: 'Publicidad',
+        leftAria: 'Espacio publicitario lateral izquierdo',
+        rightAria: 'Espacio publicitario lateral derecho',
+        mobileAria: 'Espacio publicitario adaptado a móvil',
+        skyTitle: 'Espacio lateral',
+        skyDesc: 'Reservado para AdSense o patrocinio educativo. Ayuda a mantener gratis el diccionario.',
+        bannerDesc: 'Espacio para banner adaptado (AdSense / patrocinio) para mantener gratis la web.',
+        fallbackLink: 'O apoya con un kit (2 €)'
+      },
       deckItems: {
         Tisch: { meaning: 'la mesa', exEs: 'La mesa es de madera.' },
         Rechnung: { meaning: 'la cuenta / factura', exEs: 'La cuenta, por favor.' },
@@ -646,6 +656,16 @@
         tagline: 'Practical German for Spanish speakers · A1 to B1',
         kits: 'Offline kits'
       },
+      ads: {
+        label: 'Advertising',
+        leftAria: 'Left sidebar ad space',
+        rightAria: 'Right sidebar ad space',
+        mobileAria: 'Responsive mobile ad space',
+        skyTitle: 'Sidebar slot',
+        skyDesc: 'Reserved for AdSense or educational sponsors. Keeps the dictionary 100% free.',
+        bannerDesc: 'Responsive banner slot (AdSense / sponsor) to keep the web platform free.',
+        fallbackLink: 'Or support with a kit (2 €)'
+      },
       deckItems: {
         Tisch: { meaning: 'table (ES: la mesa)', exEs: 'The table is made of wood.' },
         Rechnung: { meaning: 'bill / invoice (ES: la cuenta)', exEs: 'The bill, please.' },
@@ -992,6 +1012,16 @@
       footer: {
         tagline: 'Praxisnahes Deutsch für Spanischsprachige · A1 bis B1',
         kits: 'Offline-Kits'
+      },
+      ads: {
+        label: 'Anzeige',
+        leftAria: 'Linke Werbefläche',
+        rightAria: 'Rechte Werbefläche',
+        mobileAria: 'Responsive Werbefläche',
+        skyTitle: 'Seiten-Banner',
+        skyDesc: 'Reserviert für AdSense oder Bildungssponsoren – hält das Wörterbuch dauerhaft kostenlos.',
+        bannerDesc: 'Responsiver Banner-Platz (AdSense / Sponsoring), damit die Plattform kostenlos bleibt.',
+        fallbackLink: 'Oder mit Kit unterstützen (2 €)'
       },
       deckItems: {
         Tisch: { meaning: 'la mesa · table', exEs: 'Holzmöbel / ES: La mesa es de madera.' },

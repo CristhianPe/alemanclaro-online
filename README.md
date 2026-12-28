@@ -1,83 +1,89 @@
 <p align="center">
-  <img src="alemanclaro-web/assets/alemanclaro-banner.jpg" alt="alemanclaro.online — Alemán claro A1–B1" width="100%" />
+  <img src="alemanclaro-web/assets/alemanclaro-banner.jpg" alt="alemanclaro.online — Clear German A1–B1" width="100%" />
 </p>
 
-# <img src="alemanclaro-web/assets/icon-mark.png" alt="Icono alemanclaro.online" width="32" align="center" /> alemanclaro.online
+<p align="center">
+  <strong>English</strong> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a>
+</p>
 
-Plataforma web gratuita, directa y sin registros para aprender alemán desde cero (niveles **A1 a B1**) pensada para hispanohablantes.
+# <img src="alemanclaro-web/assets/icon-mark.png" alt="alemanclaro.online icon" width="32" align="center" /> alemanclaro.online
 
-**Web en vivo:** https://alemanclaro.online
+A free, straightforward, sign-up-free web platform to learn German from scratch (**A1 to B1**), designed specifically for Spanish speakers.
 
----
-
-## Sobre este proyecto
-
-Este es un proyecto personal autodidacta. Nació con un doble propósito:
-
-1. **Aprender alemán con claridad** — organizando lo que realmente cuesta a quienes hablamos español (géneros *der / die / das*, verbos separables, casos *Akkusativ* y *Dativ*, conjugaciones y falsos amigos) en herramientas prácticas y sin relleno.
-2. **Aprender y compartir desarrollo web real** — construyendo una arquitectura rápida, accesible, sin frameworks pesados y lista para producción, abierta para que otras personas que también estén aprendiendo puedan estudiar el código, sugerir mejoras, corregir ejemplos o aportar nuevo vocabulario.
-
-Si estás aprendiendo alemán, desarrollando tus primeros proyectos web o quieres ayudar a mejorar la plataforma, tus ideas, issues y pull requests son bienvenidos.
+**Live site:** https://alemanclaro.online
 
 ---
 
-## Qué incluye hoy
+## About this project
 
-- **Sistema visual por color:** artículos diferenciados de forma consistente (`der` en azul, `die` en rojo, `das` en verde) y casos gramaticales claros (`Akkusativ` en azul, `Dativ` en rojo).
-- **Diccionario didáctico fragmentado (16,783 entradas):** carga bajo demanda mediante JSON por letra inicial y un índice global de búsqueda (`alemanclaro-web/data/`), con 604 términos esenciales A1–A2 y 172 verbos con conjugación completa en *Präsens*, *Präteritum* y *Perfekt*.
-- **Contrastes frecuentes (*A vs. B*):** mapas visuales para distinguir verbos que suelen confundirse al traducir del español (*wissen / kennen / können*, *machen / tun*, etc.).
-- **Prefijos verbales:** análisis visual de cómo prefijos separables e inseparables (`an-`, `auf-`, `aus-`, `ver-`, `be-`, etc.) transforman el verbo raíz.
-- **Flashcards interactivas:** práctica rápida con audio, autoevaluación y guardado de repaso en `localStorage`, sin necesidad de crear cuenta.
-- **Modo claro / oscuro editorial:** tipografía legible (`Newsreader` + `Inter`) y diseño responsive para móvil y escritorio.
+This is a personal self-taught project built with a dual purpose:
+
+1. **Learn German with clarity** — structuring the concepts that challenge Spanish speakers most (*der / die / das* grammatical genders, separable verbs, *Akkusativ* and *Dativ* cases, verb conjugations, and false friends) into practical, no-fluff study tools.
+2. **Learn and share real-world web development** — building a fast, accessible, zero-framework production architecture that stays open so other learners can study the codebase, suggest improvements, refine examples, or contribute new vocabulary.
+
+Whether you are learning German, building your first web projects, or a native/fluent speaker willing to review examples, your ideas, issues, and pull requests are welcome.
 
 ---
 
-## Estructura del repositorio
+## What is included today
+
+- **Consistent color coding:** articles clearly distinguished across the entire interface (`der` in blue, `die` in red, `das` in green) and grammatical cases highlighted directly (`Akkusativ` in blue, `Dativ` in red).
+- **Sharded didactic dictionary (16,783 entries):** on-demand loading via per-letter JSON shards plus a global search index (`alemanclaro-web/data/`), including 604 essential A1–A2 entries and 172 key verbs with full conjugations in *Präsens*, *Präteritum*, and *Perfekt*.
+- **Frequent confusions (*A vs. B*):** visual mind maps comparing verbs that often translate to the same Spanish word (*wissen / kennen / können*, *legen / liegen / stellen / stehen*, *kommen / ankommen / bekommen*, *wohnen / leben / mieten / vermieten*).
+- **Verb prefixes:** visual breakdown showing how separable and inseparable prefixes (`an-`, `auf-`, `aus-`, `ein-`, `mit-`, `um-`, `be-`, `ver-`) transform a root verb's meaning.
+- **Interactive flashcards:** quick practice with German speech synthesis (`de-DE`), self-testing mode, and local review lists stored in `localStorage` without user accounts.
+- **Editorial light / dark mode:** clean typography (`Newsreader` + `Inter`) and responsive layout for mobile and desktop.
+
+---
+
+## Repository structure
 
 ```text
 alemanclaro-online/
-├── alemanclaro-web/          # Sitio estático listo para Cloudflare Pages
-│   ├── index.html            # Estructura principal de la plataforma
-│   ├── styles.css            # Diseño editorial, modo oscuro y responsive
-│   ├── app.js                # Lógica del diccionario, flashcards, audio y filtros
-│   ├── favicon.ico           # Icono multi-resolución del navegador
-│   ├── _headers              # Cabeceras HTTP de seguridad y caché para Cloudflare Pages
-│   ├── robots.txt            # Reglas básicas para rastreadores
-│   ├── assets/               # Identidad visual (banner OG, icono marca y favicons PNG)
-│   └── data/                 # 33 archivos JSON (shards por letra, essentials e índice)
-├── scripts/                  # Scripts Python para construir y enriquecer los shards JSON
+├── alemanclaro-web/          # Static site ready for Cloudflare Pages
+│   ├── index.html            # Main platform markup & metadata
+│   ├── styles.css            # Editorial styling, dark mode & responsive layout
+│   ├── app.js                # Dictionary, flashcards, audio & filter logic
+│   ├── favicon.ico           # Multi-resolution browser favicon
+│   ├── _headers              # HTTP security & caching headers for Cloudflare Pages
+│   ├── robots.txt            # Basic crawler rules
+│   ├── assets/               # Visual identity (OG banner, brand icon & PNG favicons)
+│   └── data/                 # 33 JSON files (letter shards, essentials & search index)
+├── scripts/                  # Python scripts to build & enrich the JSON shards
 │   ├── build_dictionary_shards.py
 │   ├── vocab_a2.py
 │   ├── vocab_part2.py
 │   └── vocab_enrichments.py
-├── CONTRIBUTING.md           # Guía para colaborar y proponer mejoras
-└── LICENSE                   # Licencia MIT
+├── CONTRIBUTING.md           # Contribution guide
+├── README.de.md              # German README
+├── README.es.md              # Spanish README
+└── LICENSE                   # MIT License
 ```
 
 ---
 
-## Cómo probarlo en local
+## Running locally
 
-No necesitas instalar dependencias de Node ni herramientas de compilación. Basta con servir la carpeta `alemanclaro-web` con cualquier servidor HTTP estático:
+No Node dependencies or build tools are required. Simply serve the `alemanclaro-web` folder with any static HTTP server:
 
 ```bash
 python -m http.server 8765 -d alemanclaro-web
 ```
 
-Después abre `http://localhost:8765` en tu navegador.
+Then open `http://localhost:8765` in your browser.
 
 ---
 
-## Cómo puedes ayudar
+## How you can help
 
-- **Alemán / Didáctica:** reportar traducciones poco naturales, proponer mejores ejemplos A1–B1 o añadir notas sobre usos cotidianos en Alemania.
-- **Frontend / UX:** mejorar la accesibilidad, el rendimiento en móviles o proponer ejercicios interactivos nuevos.
-- **Ideas y errores:** abre un *Issue* describiendo qué estabas probando y qué te gustaría ver en la plataforma.
+- **German / Teaching:** spot unnatural translations or sentences, propose better A1–B1 examples, or add everyday usage notes for life in Germany.
+- **Frontend / UX:** improve accessibility, mobile ergonomics, or suggest new interactive practice exercises.
+- **Ideas & bug reports:** open an *Issue* describing what you were testing and what could be improved.
 
-Revisa [CONTRIBUTING.md](CONTRIBUTING.md) para ver cómo enviar cambios paso a paso.
+Check [CONTRIBUTING.md](CONTRIBUTING.md) for step-by-step instructions on sending changes.
 
 ---
 
-## Licencia
+## License
 
-Distribuido bajo la licencia [MIT](LICENSE). Puedes usar, estudiar y adaptar el código libremente dando el crédito correspondiente.
+Released under the [MIT License](LICENSE). Feel free to study, use, and adapt the code with proper attribution.

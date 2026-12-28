@@ -1,4 +1,8 @@
-# alemanclaro.online
+<p align="center">
+  <img src="alemanclaro-web/assets/alemanclaro-banner.jpg" alt="alemanclaro.online — Alemán claro A1–B1" width="100%" />
+</p>
+
+# <img src="alemanclaro-web/assets/icon-mark.png" alt="Icono alemanclaro.online" width="32" align="center" /> alemanclaro.online
 
 Plataforma web gratuita, directa y sin registros para aprender alemán desde cero (niveles **A1 a B1**) pensada para hispanohablantes.
 
@@ -36,8 +40,10 @@ alemanclaro-online/
 │   ├── index.html            # Estructura principal de la plataforma
 │   ├── styles.css            # Diseño editorial, modo oscuro y responsive
 │   ├── app.js                # Lógica del diccionario, flashcards, audio y filtros
+│   ├── favicon.ico           # Icono multi-resolución del navegador
 │   ├── _headers              # Cabeceras HTTP de seguridad y caché para Cloudflare Pages
 │   ├── robots.txt            # Reglas básicas para rastreadores
+│   ├── assets/               # Identidad visual (banner OG, icono marca y favicons PNG)
 │   └── data/                 # 33 archivos JSON (shards por letra, essentials e índice)
 ├── scripts/                  # Scripts Python para construir y enriquecer los shards JSON
 │   ├── build_dictionary_shards.py

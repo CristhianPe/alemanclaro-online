@@ -160,6 +160,22 @@ a {
   letter-spacing: -0.02em;
 }
 
+.brand-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  object-fit: cover;
+  flex-shrink: 0;
+  display: block;
+}
+
+.brand-icon-sm {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+}
+
 .brand-mark {
   width: 14px;
   height: 11px;
@@ -2293,8 +2309,57 @@ a {
 .footer-brand {
   display: flex;
   flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+/* Editorial visual showcase inside #guias */
+.editorial-showcase {
+  margin-top: 2.25rem;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 2rem;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+.editorial-showcase-media {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fbfbf9;
+}
+
+.editorial-showcase-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.editorial-showcase-copy h3 {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  line-height: 1.25;
+  margin-bottom: 0.65rem;
+}
+
+.editorial-showcase-copy p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 1.15rem;
+}
+
+.editorial-showcase-copy .eyebrow {
+  margin-bottom: 0.5rem;
+}
+
+.editorial-showcase-actions {
+  display: flex;
+  flex-wrap: wrap;
   gap: 0.75rem;
-  align-items: baseline;
 }
 
 .footer-brand strong {
@@ -2317,9 +2382,15 @@ a {
 @media (max-width: 900px) {
   .hero-grid,
   .support-box,
+  .editorial-showcase,
   .grid-3,
   .practice-grid {
     grid-template-columns: 1fr;
+  }
+
+  .editorial-showcase {
+    padding: 1.15rem;
+    gap: 1.25rem;
   }
 
   .hero {

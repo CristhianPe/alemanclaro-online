@@ -9,6 +9,7 @@ from pathlib import Path
 from vocab_a2 import A2_ESSENTIALS, VERIFIED_VERBS_A2
 from vocab_enrichments import AUTO_FAMILIES, RICH_DETAILS, WORD_TOPICS
 from vocab_part2 import A1_ESSENTIALS_PART2, VERIFIED_VERBS_PART2
+from vocab_verbs_b1 import VERIFIED_VERBS_BATCH3
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "frontend" / "assets" / "dictionary_db.json"
@@ -1223,9 +1224,10 @@ def main() -> None:
         if form.lower() != lemma.lower():
             entry["forms"].add(form.lower())
 
-    all_verbs = {**VERIFIED_VERBS, **VERIFIED_VERBS_PART2, **VERIFIED_VERBS_A2}
+    all_verbs = {**VERIFIED_VERBS_BATCH3, **VERIFIED_VERBS, **VERIFIED_VERBS_PART2, **VERIFIED_VERBS_A2}
     for inf, vdata in all_verbs.items():
         key = (inf.lower(), "VERB")
+        word_key = (inf.lower(), "WORD")
         if key not in entries_by_lemma:
             entries_by_lemma[key] = {
                 "w": inf,
@@ -1236,6 +1238,9 @@ def main() -> None:
                 "forms": set(),
             }
         entry = entries_by_lemma[key]
+        if word_key in entries_by_lemma and not entries_by_lemma[word_key]["w"][:1].isupper():
+            entry["forms"].update(entries_by_lemma[word_key]["forms"])
+            del entries_by_lemma[word_key]
         entry["es"] = vdata["es"]
         entry["lvl"] = vdata["lvl"]
         entry["v"] = {
@@ -1348,7 +1353,7 @@ def main() -> None:
 
         bucket = shard_key(entry["w"])
         shards[bucket].append(compact)
-        if compact.get("lvl") in ("A1", "A2"):
+        if compact.get("lvl") in ("A1", "A2", "B1", "B2", "C1"):
             essentials.append(compact)
 
         # Fila ligera para índice global bajo demanda: [bucket, w, p, g, es, lvl, nw, nes]

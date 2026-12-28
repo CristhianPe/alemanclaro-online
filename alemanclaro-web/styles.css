@@ -943,6 +943,12 @@ a {
   border-color: #0EA5E9;
 }
 
+.lvl-c1 {
+  background: #FCE7F3;
+  color: #9D174D;
+  border-color: #EC4899;
+}
+
 [data-theme="dark"] .lvl-a1 {
   background: #064E3B;
   color: #6EE7B7;
@@ -965,6 +971,12 @@ a {
   background: #0C4A6E;
   color: #7DD3FC;
   border-color: #0EA5E9;
+}
+
+[data-theme="dark"] .lvl-c1 {
+  background: #500724;
+  color: #F9A8D4;
+  border-color: #EC4899;
 }
 
 .pos-badge {

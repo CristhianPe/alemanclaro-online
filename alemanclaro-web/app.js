@@ -59,6 +59,7 @@ const STORAGE_KEY = 'alemanclaro_session_v1';
 const THEME_KEY = 'alemanclaro_theme_v1';
 const STUDY_STATE_KEY = 'alemanclaro_study_v1';
 const VOICE_KEY = 'alemanclaro_voice_v1';
+const DATA_VERSION = '20261228d';
 
 const DICT_BUCKETS = [
   { id: 'a', label: 'A' }, { id: 'ae', label: 'Ä' }, { id: 'b', label: 'B' },
@@ -321,7 +322,7 @@ function renderCaseBadges(container, caseLabel, classNamePrefix) {
 
 function getLevelClass(lvl) {
   const code = String(lvl || '').trim().toLowerCase();
-  if (code === 'a1' || code === 'a2' || code === 'b1' || code === 'b2') {
+  if (code === 'a1' || code === 'a2' || code === 'b1' || code === 'b2' || code === 'c1') {
     return `level-badge lvl-${code}`;
   }
   return 'level-badge';
@@ -554,7 +555,7 @@ async function fetchJsonSafe(path) {
 async function ensureShard(bucketId) {
   if (!ALLOWED_BUCKETS.has(bucketId)) return [];
   if (shardCache.has(bucketId)) return shardCache.get(bucketId);
-  const data = await fetchJsonSafe(`./data/${bucketId}.json`);
+  const data = await fetchJsonSafe(`./data/${bucketId}.json?v=${DATA_VERSION}`);
   if (!Array.isArray(data)) return [];
   shardCache.set(bucketId, data);
   return data;
@@ -562,14 +563,14 @@ async function ensureShard(bucketId) {
 
 async function ensureEssentials() {
   if (essentialsCache) return essentialsCache;
-  const data = await fetchJsonSafe('./data/essentials.json');
+  const data = await fetchJsonSafe(`./data/essentials.json?v=${DATA_VERSION}`);
   essentialsCache = Array.isArray(data) ? data : [];
   return essentialsCache;
 }
 
 async function ensureSearchIndex() {
   if (searchIndexCache) return searchIndexCache;
-  const data = await fetchJsonSafe('./data/search_index.json');
+  const data = await fetchJsonSafe(`./data/search_index.json?v=${DATA_VERSION}`);
   searchIndexCache = Array.isArray(data) ? data : [];
   return searchIndexCache;
 }
@@ -759,7 +760,11 @@ function openVerbModal(entry, modalBadges, modalTitle, modalMeaning, modalBody) 
         let formText = '—';
         if (tenseKey === 'prs') formText = v.prs[idx] || '—';
         else if (tenseKey === 'prt') formText = v.prt[idx] || '—';
-        else if (tenseKey === 'prf') formText = `${auxForms[idx]} ${v.p2}`;
+        else if (tenseKey === 'prf') {
+          formText = v.aux === 'beide'
+            ? `${AUX_HABEN[idx]} / ${AUX_SEIN[idx]} ${v.p2}`
+            : `${auxForms[idx]} ${v.p2}`;
+        }
         trRow.appendChild(el('td', '', formText));
         tbody.appendChild(trRow);
       });
@@ -984,7 +989,8 @@ function matchesEntryFilters(entry) {
 }
 
 function createDictionaryCard(entry) {
-  const isVerb = entry.p === 'VERB' && entry.v;
+  const isVerb = entry.p === 'VERB';
+  const hasVerbMeta = Boolean(isVerb && entry.v);
   const isNoun = VALID_ARTICLES.has(entry.g);
   let cardClass = 'dict-card';
   if (isVerb) cardClass += ' is-verb-card';
@@ -1008,7 +1014,7 @@ function createDictionaryCard(entry) {
   const posLabel = isVerb ? tr('dict.posVerb') : isNoun ? tr('dict.posNoun') : entry.p === 'ADJ' ? tr('dict.posAdj') : tr('dict.posWord');
   tags.appendChild(el('span', 'dict-pos', posLabel));
 
-  const lvl = (isVerb && entry.v.lvl) || entry.lvl;
+  const lvl = (hasVerbMeta && entry.v.lvl) || entry.lvl;
   if (lvl) tags.appendChild(el('span', getLevelClass(lvl), lvl));
 
   const st = getStudyState(entry.w, entry.p);
@@ -1042,7 +1048,7 @@ function createDictionaryCard(entry) {
     card.appendChild(el('div', 'dict-meaning', meaningText));
   }
 
-  if (isVerb) {
+  if (hasVerbMeta) {
     const v = entry.v;
     const badges = el('div', 'verb-badges');
     renderCaseBadges(badges, v.case, 'verb-badge');

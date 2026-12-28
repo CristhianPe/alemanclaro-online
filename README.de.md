@@ -28,7 +28,7 @@ Ob du selbst lernst, erste Webprojekte umsetzt oder als Muttersprachler bzw. Deu
 ## Was die Plattform aktuell bietet
 
 - **Durchgängiges Farbsystem:** Artikel konsequent nach Genus markiert (`der` blau, `die` rot, `das` grün) sowie klare Kennzeichnung der Fälle (`Akkusativ` blau, `Dativ` rot).
-- **Modular aufgeteiltes Lernwörterbuch (16.783 Einträge):** bedarfsgerechtes Laden über JSON-Dateien nach Anfangsbuchstaben plus globalem Suchindex (`alemanclaro-web/data/`), inklusive 604 A1–A2-Grundwörtern und 172 Verben mit vollständiger Konjugation in *Präsens*, *Präteritum* und *Perfekt*.
+- **Modular aufgeteiltes Lernwörterbuch (16.725 Einträge):** bedarfsgerechtes Laden über JSON-Dateien nach Anfangsbuchstaben plus globalem Suchindex (`alemanclaro-web/data/`), inklusive 809 Stufen-Einträgen (A1–C1) und 377 Verben mit vollständiger Konjugation in *Präsens*, *Präteritum* und *Perfekt*.
 - **Häufige Verwechslungen (*A vs. B*):** visuelle Mindmaps für Verbgruppen, die im Spanischen oft gleich übersetzt werden (*wissen / kennen / können*, *legen / liegen / stellen / stehen*, *kommen / ankommen / bekommen*, *wohnen / leben / mieten / vermieten*).
 - **Verbpräfixe:** anschauliche Übersicht, wie trennbare und untrennbare Vorsilben (`an-`, `auf-`, `aus-`, `ein-`, `mit-`, `um-`, `be-`, `ver-`) die Bedeutung des Stammverbs verändern.
 - **Interaktive Lernkarten (Flashcards):** schnelles Üben mit deutscher Sprachausgabe (`de-DE`), Selbsttest-Modus und lokal gespeicherter Wiederholungsliste (`localStorage`) ohne Benutzerkonto.
@@ -53,7 +53,8 @@ alemanclaro-online/
 │   ├── build_dictionary_shards.py
 │   ├── vocab_a2.py
 │   ├── vocab_part2.py
-│   └── vocab_enrichments.py
+│   ├── vocab_enrichments.py
+│   └── vocab_verbs_b1.py
 ├── CONTRIBUTING.md           # Leitfaden für Beiträge
 ├── README.md                 # Englische Version
 ├── README.es.md              # Spanische Version

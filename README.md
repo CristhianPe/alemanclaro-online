@@ -28,7 +28,7 @@ Whether you are learning German, building your first web projects, or a native/f
 ## What is included today
 
 - **Consistent color coding:** articles clearly distinguished across the entire interface (`der` in blue, `die` in red, `das` in green) and grammatical cases highlighted directly (`Akkusativ` in blue, `Dativ` in red).
-- **Sharded didactic dictionary (16,783 entries):** on-demand loading via per-letter JSON shards plus a global search index (`alemanclaro-web/data/`), including 604 essential A1–A2 entries and 172 key verbs with full conjugations in *Präsens*, *Präteritum*, and *Perfekt*.
+- **Sharded didactic dictionary (16,725 entries):** on-demand loading via per-letter JSON shards plus a global search index (`alemanclaro-web/data/`), including 809 leveled core entries (A1–C1) and 377 key verbs with full conjugations in *Präsens*, *Präteritum*, and *Perfekt*.
 - **Frequent confusions (*A vs. B*):** visual mind maps comparing verbs that often translate to the same Spanish word (*wissen / kennen / können*, *legen / liegen / stellen / stehen*, *kommen / ankommen / bekommen*, *wohnen / leben / mieten / vermieten*).
 - **Verb prefixes:** visual breakdown showing how separable and inseparable prefixes (`an-`, `auf-`, `aus-`, `ein-`, `mit-`, `um-`, `be-`, `ver-`) transform a root verb's meaning.
 - **Interactive flashcards:** quick practice with German speech synthesis (`de-DE`), self-testing mode, and local review lists stored in `localStorage` without user accounts.
@@ -53,7 +53,8 @@ alemanclaro-online/
 │   ├── build_dictionary_shards.py
 │   ├── vocab_a2.py
 │   ├── vocab_part2.py
-│   └── vocab_enrichments.py
+│   ├── vocab_enrichments.py
+│   └── vocab_verbs_b1.py
 ├── CONTRIBUTING.md           # Contribution guide
 ├── README.de.md              # German README
 ├── README.es.md              # Spanish README

@@ -28,7 +28,7 @@ Si estás aprendiendo alemán, desarrollando tus primeros proyectos web o quiere
 ## Qué incluye hoy
 
 - **Sistema visual por color:** artículos diferenciados de forma consistente (`der` en azul, `die` en rojo, `das` en verde) y casos gramaticales claros (`Akkusativ` en azul, `Dativ` en rojo).
-- **Diccionario didáctico fragmentado (16,783 entradas):** carga bajo demanda mediante JSON por letra inicial y un índice global de búsqueda (`alemanclaro-web/data/`), con 604 términos esenciales A1–A2 y 172 verbos con conjugación completa en *Präsens*, *Präteritum* y *Perfekt*.
+- **Diccionario didáctico fragmentado (16,725 entradas):** carga bajo demanda mediante JSON por letra inicial y un índice global de búsqueda (`alemanclaro-web/data/`), con 809 términos por nivel (A1–C1) y 377 verbos con conjugación completa en *Präsens*, *Präteritum* y *Perfekt*.
 - **Contrastes frecuentes (*A vs. B*):** mapas visuales para distinguir verbos que suelen confundirse al traducir del español (*wissen / kennen / können*, *legen / liegen / stellen / stehen*, *kommen / ankommen / bekommen*, *wohnen / leben / mieten / vermieten*).
 - **Prefijos verbales:** análisis visual de cómo prefijos separables e inseparables (`an-`, `auf-`, `aus-`, `ein-`, `mit-`, `um-`, `be-`, `ver-`) transforman el verbo raíz.
 - **Flashcards interactivas:** práctica rápida con audio (`de-DE`), autoevaluación y guardado de repaso en `localStorage`, sin necesidad de crear cuenta.
@@ -53,7 +53,8 @@ alemanclaro-online/
 │   ├── build_dictionary_shards.py
 │   ├── vocab_a2.py
 │   ├── vocab_part2.py
-│   └── vocab_enrichments.py
+│   ├── vocab_enrichments.py
+│   └── vocab_verbs_b1.py
 ├── CONTRIBUTING.md           # Guía para colaborar y proponer mejoras
 ├── README.md                 # Versión en inglés
 ├── README.de.md              # Versión en alemán

@@ -113,6 +113,15 @@ const filters = {
 };
 let visibleLimit = PAGE_SIZE;
 
+let refreshPrefixesUI = null;
+
+function tr(key, vars) {
+  if (typeof window !== 'undefined' && window.ALEMAN_I18N) {
+    return window.ALEMAN_I18N.t(key, vars);
+  }
+  return key;
+}
+
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -199,7 +208,7 @@ function populateVoiceSelector() {
   sel.replaceChildren();
 
   if (ranked.length === 0) {
-    const opt = el('option', '', 'Estándar del navegador (de-DE)');
+    const opt = el('option', '', tr('dict.voiceBrowserStd'));
     opt.value = '';
     sel.appendChild(opt);
     return;
@@ -413,14 +422,22 @@ function renderHeroCard() {
   const pill = document.getElementById('heroArticlePill');
   const artWord = document.getElementById('heroArticleWord');
   const pluralEl = document.getElementById('heroPlural');
+  const localizedMeaning = tr(`deckItems.${item.word}.meaning`);
+  const localizedExEs = tr(`deckItems.${item.word}.exEs`);
+  const cardMeaning = typeof localizedMeaning === 'string' && !localizedMeaning.startsWith('deckItems.')
+    ? localizedMeaning
+    : item.meaning;
+  const cardExEs = typeof localizedExEs === 'string' && !localizedExEs.startsWith('deckItems.')
+    ? localizedExEs
+    : item.exEs;
 
   card.classList.remove('is-flipped');
   card.setAttribute('aria-pressed', 'false');
 
-  document.getElementById('heroCardLevel').textContent = `${item.level} · Sustantivo`;
+  document.getElementById('heroCardLevel').textContent = `${item.level} · ${tr('hero.nounTag')}`;
   document.getElementById('heroCardCounter').textContent = `${heroIndex + 1} / ${DECK.length}`;
   document.getElementById('heroWordFront').textContent = item.word;
-  document.getElementById('heroMeaningFront').textContent = item.meaning;
+  document.getElementById('heroMeaningFront').textContent = cardMeaning;
 
   pill.textContent = item.article;
   pill.className = `article-pill ${item.article}`;
@@ -430,11 +447,11 @@ function renderHeroCard() {
 
   document.getElementById('heroWordBack').textContent = item.word;
   pluralEl.replaceChildren(
-    document.createTextNode('Plural: '),
+    document.createTextNode(tr('dict.pluralPrefix')),
     el('strong', '', item.plural || '—')
   );
   document.getElementById('heroExDe').textContent = item.exDe;
-  document.getElementById('heroExEs').textContent = item.exEs;
+  document.getElementById('heroExEs').textContent = cardExEs;
   document.getElementById('heroFeedback').textContent = '';
 }
 
@@ -456,14 +473,18 @@ function renderPracticeGrid() {
     const card = el('article', 'mini-card');
     const top = el('div');
     const head = el('div', 'mini-card-head');
+    const localizedMeaning = tr(`deckItems.${item.word}.meaning`);
+    const cardMeaning = typeof localizedMeaning === 'string' && !localizedMeaning.startsWith('deckItems.')
+      ? localizedMeaning
+      : item.meaning;
     head.appendChild(el('span', 'mini-word', item.word));
     head.appendChild(el('span', getLevelClass(item.level), item.level));
     top.appendChild(head);
-    top.appendChild(el('div', 'mini-meaning', item.meaning));
+    top.appendChild(el('div', 'mini-meaning', cardMeaning));
 
     const actions = el('div', 'mini-actions');
     actions.setAttribute('role', 'group');
-    actions.setAttribute('aria-label', `Elegir artículo para ${item.word}`);
+    actions.setAttribute('aria-label', tr('practice.chooseArticleAria', { word: item.word }));
 
     const resultEl = el('div', 'mini-result');
     resultEl.setAttribute('aria-live', 'polite');
@@ -483,7 +504,7 @@ function renderPracticeGrid() {
 
         setFeedbackNode(
           resultEl,
-          isCorrect ? 'Correcto: ' : 'Es ',
+          isCorrect ? tr('practice.correctPrefix') : tr('practice.wrongPrefix'),
           item.article,
           item.word,
           ` (${item.plural})`
@@ -583,7 +604,7 @@ function appendPedagogicalExtras(entry, modalBody) {
   // Acepciones numeradas si existen
   if (Array.isArray(entry.senses) && entry.senses.length > 1) {
     const senseBlock = el('div', 'detail-block');
-    senseBlock.appendChild(el('div', 'detail-block-title', 'Acepciones'));
+    senseBlock.appendChild(el('div', 'detail-block-title', tr('modal.sensesTitle')));
     const ol = el('ol', 'senses-list');
     entry.senses.forEach((s) => {
       ol.appendChild(el('li', '', s));
@@ -595,7 +616,7 @@ function appendPedagogicalExtras(entry, modalBody) {
   // Colocaciones y familia léxica clicable
   if ((Array.isArray(entry.col) && entry.col.length > 0) || (Array.isArray(entry.fam) && entry.fam.length > 0)) {
     const lexBlock = el('div', 'detail-block');
-    lexBlock.appendChild(el('div', 'detail-block-title', 'Colocaciones y familia léxica'));
+    lexBlock.appendChild(el('div', 'detail-block-title', tr('modal.collocationsTitle')));
 
     if (Array.isArray(entry.col) && entry.col.length > 0) {
       const colRow = el('div', 'chip-row');
@@ -622,7 +643,7 @@ function appendPedagogicalExtras(entry, modalBody) {
 
   if (entry.note) {
     const noteBox = el('div', 'usage-callout');
-    noteBox.appendChild(el('strong', '', 'Nota de uso: '));
+    noteBox.appendChild(el('strong', '', tr('modal.usageNote')));
     noteBox.appendChild(document.createTextNode(entry.note));
     modalBody.appendChild(noteBox);
   }
@@ -631,12 +652,12 @@ function appendPedagogicalExtras(entry, modalBody) {
 function openVerbModal(entry, modalBadges, modalTitle, modalMeaning, modalBody) {
   const v = entry.v || {};
   const lvl = v.lvl || entry.lvl || 'A1';
-  modalBadges.appendChild(el('span', 'pos-badge', 'Verbo'));
-  modalBadges.appendChild(el('span', getLevelClass(lvl), `Nivel ${lvl}`));
+  modalBadges.appendChild(el('span', 'pos-badge', tr('dict.posVerb')));
+  modalBadges.appendChild(el('span', getLevelClass(lvl), tr('modal.levelPrefix', { lvl })));
   if (entry.topic) modalBadges.appendChild(el('span', 'pos-badge', entry.topic));
   if (entry.reg && entry.reg !== 'Estándar') modalBadges.appendChild(el('span', 'pos-badge', entry.reg));
-  if (v.sep) modalBadges.appendChild(el('span', 'morph-chip is-prefix', `Separable: ${v.sep}-`));
-  if (v.insep) modalBadges.appendChild(el('span', 'morph-chip is-prefix', `Inseparable: ${v.insep}-`));
+  if (v.sep) modalBadges.appendChild(el('span', 'morph-chip is-prefix', `${tr('dict.sepTag')}: ${v.sep}-`));
+  if (v.insep) modalBadges.appendChild(el('span', 'morph-chip is-prefix', `${tr('dict.insepTag')}: ${v.insep}-`));
 
   modalTitle.replaceChildren();
   if (v.sep) {
@@ -645,26 +666,27 @@ function openVerbModal(entry, modalBadges, modalTitle, modalMeaning, modalBody) 
   } else {
     modalTitle.textContent = entry.w;
   }
-  modalMeaning.textContent = entry.es || '';
+  const mPrefix = tr('dict.meaningTag');
+  modalMeaning.textContent = entry.es ? `${mPrefix}${entry.es}` : '';
 
   // Bloque 1: Raíz y dinámica (prefijo azul + verbo principal carbón + verbo final dorado)
   const morphBlock = el('div', 'detail-block');
-  morphBlock.appendChild(el('div', 'detail-block-title', 'Raíz y dinámica del verbo'));
+  morphBlock.appendChild(el('div', 'detail-block-title', tr('modal.rootDynTitle')));
   const formula = el('div', 'morph-formula');
   if (v.sep) {
-    formula.appendChild(el('span', 'morph-chip is-prefix', `${v.sep}- (prefijo separable)`));
+    formula.appendChild(el('span', 'morph-chip is-prefix', `${v.sep}- ${tr('modal.sepPrefixNote')}`));
     formula.appendChild(document.createTextNode('+'));
-    formula.appendChild(el('span', 'morph-chip is-root', `${v.base} · verbo principal (${v.baseEs || 'raíz'})`));
+    formula.appendChild(el('span', 'morph-chip is-root', `${v.base} · ${tr('modal.rootVerbNote')} (${v.baseEs || tr('modal.rootFallback')})`));
     formula.appendChild(document.createTextNode('='));
-    formula.appendChild(el('span', 'morph-chip is-result', `${entry.w} (verbo final)`));
+    formula.appendChild(el('span', 'morph-chip is-result', `${entry.w} ${tr('modal.finalVerbNote')}`));
   } else if (v.insep) {
-    formula.appendChild(el('span', 'morph-chip is-prefix', `${v.insep}- (prefijo inseparable)`));
+    formula.appendChild(el('span', 'morph-chip is-prefix', `${v.insep}- ${tr('modal.insepPrefixNote')}`));
     formula.appendChild(document.createTextNode('+'));
-    formula.appendChild(el('span', 'morph-chip is-root', `${v.base} · verbo principal (${v.baseEs || 'raíz'})`));
+    formula.appendChild(el('span', 'morph-chip is-root', `${v.base} · ${tr('modal.rootVerbNote')} (${v.baseEs || tr('modal.rootFallback')})`));
     formula.appendChild(document.createTextNode('='));
-    formula.appendChild(el('span', 'morph-chip is-result', `${entry.w} (verbo final)`));
+    formula.appendChild(el('span', 'morph-chip is-result', `${entry.w} ${tr('modal.finalVerbNote')}`));
   } else {
-    formula.appendChild(el('span', 'morph-chip is-root', `Verbo principal: ${entry.w}`));
+    formula.appendChild(el('span', 'morph-chip is-root', `${tr('modal.mainVerbPrefix')}${entry.w}`));
     if (v.baseEs) formula.appendChild(el('span', 'morph-chip is-prefix', v.baseEs));
   }
   morphBlock.appendChild(formula);
@@ -672,7 +694,7 @@ function openVerbModal(entry, modalBadges, modalTitle, modalMeaning, modalBody) 
 
   // Bloque 2: Caso gramatical que exige
   const caseBlock = el('div', 'detail-block');
-  caseBlock.appendChild(el('div', 'detail-block-title', 'Caso gramatical que exige'));
+  caseBlock.appendChild(el('div', 'detail-block-title', tr('modal.caseTitle')));
   const caseFormula = el('div', 'morph-formula');
   renderCaseBadges(caseFormula, v.case, 'morph-chip is-case');
   caseBlock.appendChild(caseFormula);
@@ -692,14 +714,14 @@ function openVerbModal(entry, modalBadges, modalTitle, modalMeaning, modalBody) 
   if (Array.isArray(v.prs) && Array.isArray(v.prt) && v.p2) {
     const conjBlock = el('div', 'detail-block');
     const conjHeader = el('div', 'conj-header');
-    conjHeader.appendChild(el('div', 'detail-block-title', 'Conjugación'));
+    conjHeader.appendChild(el('div', 'detail-block-title', tr('modal.conjTitle')));
 
     const tenseSelect = el('select', 'tense-select');
-    tenseSelect.setAttribute('aria-label', 'Seleccionar tiempo verbal');
+    tenseSelect.setAttribute('aria-label', tr('modal.selectTense'));
     [
-      ['prs', 'Präsens (Presente)'],
-      ['prt', 'Präteritum (Imperfecto)'],
-      ['prf', 'Perfekt (Pasado hablado)']
+      ['prs', tr('modal.tensePrs')],
+      ['prt', tr('modal.tensePrt')],
+      ['prf', tr('modal.tensePrf')]
     ].forEach(([val, text]) => {
       const opt = el('option', '', text);
       opt.value = val;
@@ -713,7 +735,7 @@ function openVerbModal(entry, modalBadges, modalTitle, modalMeaning, modalBody) 
     const table = el('table', 'conj-table');
     const thead = el('thead');
     const headRow = el('tr');
-    headRow.appendChild(el('th', '', 'Persona'));
+    headRow.appendChild(el('th', '', tr('modal.personCol')));
     const formHeader = el('th', '', 'Präsens');
     headRow.appendChild(formHeader);
     thead.appendChild(headRow);
@@ -728,26 +750,26 @@ function openVerbModal(entry, modalBadges, modalTitle, modalMeaning, modalBody) 
     const renderSelectedTense = (tenseKey) => {
       const auxForms = v.aux === 'sein' ? AUX_SEIN : AUX_HABEN;
       const titles = { prs: 'Präsens', prt: 'Präteritum', prf: 'Perfekt' };
-      formHeader.textContent = titles[tenseKey] || 'Forma';
+      formHeader.textContent = titles[tenseKey] || 'Form';
 
       tbody.replaceChildren();
       PRONOUNS.forEach((pronoun, idx) => {
-        const tr = el('tr');
-        tr.appendChild(el('td', '', pronoun));
+        const trRow = el('tr');
+        trRow.appendChild(el('td', '', pronoun));
         let formText = '—';
         if (tenseKey === 'prs') formText = v.prs[idx] || '—';
         else if (tenseKey === 'prt') formText = v.prt[idx] || '—';
         else if (tenseKey === 'prf') formText = `${auxForms[idx]} ${v.p2}`;
-        tr.appendChild(el('td', '', formText));
-        tbody.appendChild(tr);
+        trRow.appendChild(el('td', '', formText));
+        tbody.appendChild(trRow);
       });
 
       sideExample.replaceChildren();
       const topBar = el('div', 'dict-card-top');
-      topBar.appendChild(el('span', 'tense-ex-label', `Ejemplo · ${titles[tenseKey]}`));
+      topBar.appendChild(el('span', 'tense-ex-label', `${tr('modal.exampleCol')} · ${titles[tenseKey]}`));
       const pair = v.ex && Array.isArray(v.ex[tenseKey]) ? v.ex[tenseKey] : null;
       if (pair && pair[0]) {
-        const exAudio = el('button', 'audio-btn', 'Oír');
+        const exAudio = el('button', 'audio-btn', tr('prefixes.hear'));
         exAudio.type = 'button';
         exAudio.addEventListener('click', () => speakGerman(pair[0]));
         topBar.appendChild(exAudio);
@@ -775,11 +797,11 @@ function openVerbModal(entry, modalBadges, modalTitle, modalMeaning, modalBody) 
 function openNounModal(entry, modalBadges, modalTitle, modalMeaning, modalBody, modal) {
   const art = entry.g;
   if (VALID_ARTICLES.has(art)) {
-    modalBadges.appendChild(el('span', `tag tag-${art}`, `${art} · Sustantivo`));
+    modalBadges.appendChild(el('span', `tag tag-${art}`, `${art} · ${tr('hero.nounTag')}`));
   } else {
-    modalBadges.appendChild(el('span', 'pos-badge', entry.p === 'ADJ' ? 'Adjetivo' : 'Vocabulario'));
+    modalBadges.appendChild(el('span', 'pos-badge', entry.p === 'ADJ' ? tr('dict.posAdj') : tr('modal.vocabBadge')));
   }
-  if (entry.lvl) modalBadges.appendChild(el('span', getLevelClass(entry.lvl), `Nivel ${entry.lvl}`));
+  if (entry.lvl) modalBadges.appendChild(el('span', getLevelClass(entry.lvl), tr('modal.levelPrefix', { lvl: entry.lvl })));
   if (entry.topic) modalBadges.appendChild(el('span', 'pos-badge', entry.topic));
   if (entry.reg && entry.reg !== 'Estándar') modalBadges.appendChild(el('span', 'pos-badge', entry.reg));
 
@@ -788,11 +810,12 @@ function openNounModal(entry, modalBadges, modalTitle, modalMeaning, modalBody, 
     modalTitle.appendChild(el('span', `art-text-${art}`, `${art} `));
   }
   modalTitle.appendChild(document.createTextNode(entry.w));
-  modalMeaning.textContent = entry.es || '';
+  const mPrefix = tr('dict.meaningTag');
+  modalMeaning.textContent = entry.es ? `${mPrefix}${entry.es}` : '';
 
   if (Array.isArray(entry.ex) && entry.ex.length >= 2) {
     const exBlock = el('div', 'detail-block');
-    exBlock.appendChild(el('div', 'detail-block-title', 'Ejemplo en contexto'));
+    exBlock.appendChild(el('div', 'detail-block-title', tr('modal.contextExTitle')));
     const exBox = el('div', 'case-example-box is-other');
     exBox.appendChild(el('p', 'case-example-de', entry.ex[0]));
     exBox.appendChild(el('p', 'case-example-es', entry.ex[1]));
@@ -803,37 +826,37 @@ function openNounModal(entry, modalBadges, modalTitle, modalMeaning, modalBody, 
   if (VALID_ARTICLES.has(art)) {
     const decl = NOUN_DECL_MAP[art];
     const declBlock = el('div', 'detail-block');
-    declBlock.appendChild(el('div', 'detail-block-title', 'Declinación del artículo con este sustantivo'));
+    declBlock.appendChild(el('div', 'detail-block-title', tr('modal.nounDeclTitle')));
 
     const tableWrap = el('div', 'table-wrap');
     const table = el('table', 'conj-table');
     const thead = el('thead');
     const hr = el('tr');
-    ['Caso', 'Singular', 'Plural', 'Ejemplo breve'].forEach((h) => hr.appendChild(el('th', '', h)));
+    [tr('modal.caseCol'), tr('modal.singCol'), tr('modal.plurCol'), tr('modal.shortExCol')].forEach((h) => hr.appendChild(el('th', '', h)));
     thead.appendChild(hr);
     table.appendChild(thead);
 
     const pluralWord = entry.pl ? entry.pl.replace(/^die\s+/i, '') : `${entry.w} (pl.)`;
     const tbody = el('tbody');
     [
-      ['Nominativo (sujeto)', `${decl.nom} ${entry.w}`, `die ${pluralWord}`, `${decl.nom.charAt(0).toUpperCase() + decl.nom.slice(1)} ${entry.w} ist hier.`],
-      ['Acusativo (obj. directo)', `${decl.akk} ${entry.w}`, `die ${pluralWord}`, `Ich sehe ${decl.akk} ${entry.w}.`],
-      ['Dativo (obj. indirecto)', `${decl.dat} ${entry.w}`, `den ${pluralWord}`, `Mit ${decl.dat} ${entry.w}.`],
-      ['Genitivo (posesión)', `${decl.gen} ${entry.w}`, `der ${pluralWord}`, `Wegen ${decl.gen.split(' ')[0]} ${entry.w}…`]
+      [tr('modal.nomDesc'), `${decl.nom} ${entry.w}`, `die ${pluralWord}`, `${decl.nom.charAt(0).toUpperCase() + decl.nom.slice(1)} ${entry.w} ist hier.`],
+      [tr('modal.akkDesc'), `${decl.akk} ${entry.w}`, `die ${pluralWord}`, `Ich sehe ${decl.akk} ${entry.w}.`],
+      [tr('modal.datDesc'), `${decl.dat} ${entry.w}`, `den ${pluralWord}`, `Mit ${decl.dat} ${entry.w}.`],
+      [tr('modal.genDesc'), `${decl.gen} ${entry.w}`, `der ${pluralWord}`, `Wegen ${decl.gen.split(' ')[0]} ${entry.w}…`]
     ].forEach(([caso, sing, plur, ej]) => {
-      const tr = el('tr');
-      tr.appendChild(el('td', '', caso));
-      tr.appendChild(el('td', `art-text-${art}`, sing));
-      tr.appendChild(el('td', '', plur));
-      tr.appendChild(el('td', '', ej));
-      tbody.appendChild(tr);
+      const trRow = el('tr');
+      trRow.appendChild(el('td', '', caso));
+      trRow.appendChild(el('td', `art-text-${art}`, sing));
+      trRow.appendChild(el('td', '', plur));
+      trRow.appendChild(el('td', '', ej));
+      tbody.appendChild(trRow);
     });
     table.appendChild(tbody);
     tableWrap.appendChild(table);
     declBlock.appendChild(tableWrap);
     modalBody.appendChild(declBlock);
 
-    const practiceBtn = el('button', 'btn btn-primary', 'Practicar este sustantivo en tarjeta');
+    const practiceBtn = el('button', 'btn btn-primary', tr('modal.practiceNounBtn'));
     practiceBtn.type = 'button';
     practiceBtn.addEventListener('click', () => {
       modal.close();
@@ -842,7 +865,7 @@ function openNounModal(entry, modalBadges, modalTitle, modalMeaning, modalBody, 
     modalBody.appendChild(practiceBtn);
   } else if (entry.ant) {
     const antBlock = el('div', 'detail-block');
-    antBlock.appendChild(el('div', 'detail-block-title', 'Contrario / Antónimo'));
+    antBlock.appendChild(el('div', 'detail-block-title', tr('modal.antonymTitle')));
     const row = el('div', 'chip-row');
     entry.ant.split('/').forEach((part) => {
       const w = part.trim();
@@ -856,7 +879,7 @@ function openNounModal(entry, modalBadges, modalTitle, modalMeaning, modalBody, 
     modalBody.appendChild(antBlock);
   } else if (Array.isArray(entry.f) && entry.f.length > 0) {
     const formsBlock = el('div', 'detail-block');
-    formsBlock.appendChild(el('div', 'detail-block-title', 'Formas registradas'));
+    formsBlock.appendChild(el('div', 'detail-block-title', tr('modal.formsTitle')));
     formsBlock.appendChild(el('p', 'detail-note', entry.f.join(', ')));
     modalBody.appendChild(formsBlock);
   }
@@ -896,9 +919,9 @@ function showEntryModal(entry) {
     switcher.replaceChildren();
     const currentState = getStudyState(entry.w, entry.p);
     [
-      ['new', 'Nueva'],
-      ['saved', 'En repaso'],
-      ['mastered', 'Dominada']
+      ['new', tr('modal.stateNew')],
+      ['saved', tr('modal.stateSaved')],
+      ['mastered', tr('modal.stateMastered')]
     ].forEach(([stateVal, label]) => {
       const btn = el('button', `state-btn${currentState === stateVal ? ' is-active' : ''}`, label);
       btn.type = 'button';
@@ -982,7 +1005,7 @@ function createDictionaryCard(entry) {
   }
 
   const tags = el('div', 'dict-card-tags');
-  const posLabel = isVerb ? 'Verbo' : isNoun ? 'Sust.' : entry.p === 'ADJ' ? 'Adj.' : 'Palabra';
+  const posLabel = isVerb ? tr('dict.posVerb') : isNoun ? tr('dict.posNoun') : entry.p === 'ADJ' ? tr('dict.posAdj') : tr('dict.posWord');
   tags.appendChild(el('span', 'dict-pos', posLabel));
 
   const lvl = (isVerb && entry.v.lvl) || entry.lvl;
@@ -991,7 +1014,7 @@ function createDictionaryCard(entry) {
   const st = getStudyState(entry.w, entry.p);
   const starBtn = el('button', `star-btn${st === 'saved' ? ' is-saved' : st === 'mastered' ? ' is-mastered' : ''}`, st === 'mastered' ? '✓' : st === 'saved' ? '★' : '☆');
   starBtn.type = 'button';
-  starBtn.title = st === 'saved' ? 'Quitar de repaso' : 'Guardar para repaso';
+  starBtn.title = st === 'saved' ? tr('dict.removeReview') : tr('dict.saveReview');
   starBtn.setAttribute('aria-label', starBtn.title);
   starBtn.addEventListener('click', (ev) => {
     ev.stopPropagation();
@@ -1005,9 +1028,10 @@ function createDictionaryCard(entry) {
   top.appendChild(tags);
   card.appendChild(top);
 
-  const meaningText = entry.es || 'Sin traducción registrada';
+  const mPrefix = tr('dict.meaningTag');
+  const meaningText = entry.es ? `${mPrefix}${entry.es}` : tr('dict.noTranslation');
   if (filters.hideMeanings) {
-    const revealBtn = el('button', 'recall-hidden', 'Pulsa para revelar significado');
+    const revealBtn = el('button', 'recall-hidden', tr('dict.revealMeaning'));
     revealBtn.type = 'button';
     revealBtn.addEventListener('click', (ev) => {
       ev.stopPropagation();
@@ -1022,28 +1046,28 @@ function createDictionaryCard(entry) {
     const v = entry.v;
     const badges = el('div', 'verb-badges');
     renderCaseBadges(badges, v.case, 'verb-badge');
-    if (v.sep) badges.appendChild(el('span', 'verb-badge is-prefix', `Separable: ${v.sep}-`));
-    if (v.insep) badges.appendChild(el('span', 'verb-badge is-prefix', `Inseparable: ${v.insep}-`));
+    if (v.sep) badges.appendChild(el('span', 'verb-badge is-prefix', `${tr('dict.sepTag')}: ${v.sep}-`));
+    if (v.insep) badges.appendChild(el('span', 'verb-badge is-prefix', `${tr('dict.insepTag')}: ${v.insep}-`));
     card.appendChild(badges);
     if (v.aux) {
       const auxLine = el('div', 'verb-aux-line');
-      auxLine.appendChild(document.createTextNode('Auxiliar (Perfekt): '));
+      auxLine.appendChild(document.createTextNode(tr('dict.auxPerfekt')));
       auxLine.appendChild(el('strong', '', v.aux));
       card.appendChild(auxLine);
     }
   } else if (entry.pl) {
-    card.appendChild(el('div', 'dict-meta', `Plural: ${entry.pl}`));
+    card.appendChild(el('div', 'dict-meta', `${tr('dict.pluralPrefix')}${entry.pl}`));
   }
 
   const footer = el('div', 'dict-card-footer');
   footer.appendChild(
-    el('span', 'dict-open-hint', isVerb ? 'Ver conjugación y casos' : isNoun ? 'Ver declinación' : 'Ver detalle')
+    el('span', 'dict-open-hint', isVerb ? tr('dict.hintVerb') : isNoun ? tr('dict.hintNoun') : tr('dict.hintOther'))
   );
 
   const actions = el('div', 'dict-footer-actions');
-  const audioBtn = el('button', 'audio-btn', 'Oír');
+  const audioBtn = el('button', 'audio-btn', tr('prefixes.hear'));
   audioBtn.type = 'button';
-  audioBtn.setAttribute('aria-label', `Escuchar ${entry.w}`);
+  audioBtn.setAttribute('aria-label', tr('prefixes.hearAria', { word: entry.w }));
   audioBtn.addEventListener('click', (ev) => {
     ev.stopPropagation();
     speakGerman(isNoun ? `${entry.g} ${entry.w}` : entry.w);
@@ -1051,7 +1075,7 @@ function createDictionaryCard(entry) {
   actions.appendChild(audioBtn);
 
   if (isNoun) {
-    const practiceBtn = el('button', 'dict-practice-btn', 'A tarjeta');
+    const practiceBtn = el('button', 'dict-practice-btn', tr('dict.toCard'));
     practiceBtn.type = 'button';
     practiceBtn.addEventListener('click', (ev) => {
       ev.stopPropagation();
@@ -1097,7 +1121,7 @@ async function renderDictionaryResults() {
 
   try {
     if (needsGlobalSearch) {
-      statusEl.textContent = 'Buscando en todo el diccionario (16,782 lemas)...';
+      statusEl.textContent = tr('dict.searching');
       const index = await ensureSearchIndex();
       pool = index
         .filter((r) => r[6].includes(filters.query) || r[7].includes(filters.query))
@@ -1111,7 +1135,7 @@ async function renderDictionaryResults() {
           es: r[4],
           lvl: r[5] || null
         }));
-      modeLabel = `Búsqueda global "${filters.query}"`;
+      modeLabel = tr('dict.globalLabel', { q: filters.query });
     } else if (needsEssentialsPool) {
       const essentials = await ensureEssentials();
       pool = essentials.filter(matchesEntryFilters);
@@ -1139,15 +1163,15 @@ async function renderDictionaryResults() {
           }
         });
       }
-      modeLabel = 'Filtros activos (vocabulario A1–A2)';
+      modeLabel = tr('dict.filteredLabel');
     } else {
       const entries = await ensureShard(filters.bucket);
       pool = entries.filter(matchesEntryFilters);
       const bucketObj = DICT_BUCKETS.find((b) => b.id === filters.bucket);
-      modeLabel = `Letra ${bucketObj ? bucketObj.label : filters.bucket.toUpperCase()}`;
+      modeLabel = tr('dict.letterLabel', { letter: bucketObj ? bucketObj.label : filters.bucket.toUpperCase() });
     }
   } catch (_) {
-    statusEl.textContent = 'No se pudo cargar el fragmento del diccionario.';
+    statusEl.textContent = tr('dict.loadError');
     container.replaceChildren();
     moreBtn.hidden = true;
     return;
@@ -1157,9 +1181,9 @@ async function renderDictionaryResults() {
   container.replaceChildren();
 
   if (shown.length === 0) {
-    statusEl.textContent = `${modeLabel}: 0 coincidencias con los filtros actuales.`;
+    statusEl.textContent = tr('dict.emptyResult', { mode: modeLabel });
   } else {
-    statusEl.textContent = `${modeLabel}: mostrando ${shown.length} de ${pool.length} palabras. Haz clic en cualquier tarjeta para abrir su ficha completa.`;
+    statusEl.textContent = tr('dict.showingResult', { mode: modeLabel, shown: shown.length, total: pool.length });
   }
 
   shown.forEach((entry) => {
@@ -1254,7 +1278,7 @@ function initDictionaryUI() {
       filters.hideMeanings = !filters.hideMeanings;
       recallBtn.classList.toggle('is-active', filters.hideMeanings);
       recallBtn.setAttribute('aria-pressed', String(filters.hideMeanings));
-      recallBtn.textContent = filters.hideMeanings ? 'Mostrar significados' : 'Ocultar significados';
+      recallBtn.textContent = filters.hideMeanings ? tr('dict.showMeanings') : tr('dict.hideMeanings');
       renderDictionaryResults();
     });
   }
@@ -1613,8 +1637,28 @@ function initPrefixModule() {
 
   let activeRoot = PREFIX_FAMILIES[0].root;
 
+  const renderTabs = () => {
+    tabsEl.replaceChildren();
+    PREFIX_FAMILIES.forEach((fam) => {
+      const locFam = tr(`prefixData.${fam.root}`);
+      const famMeaning = locFam && locFam.meaning ? locFam.meaning : fam.meaning;
+      const btn = el('button', 'prefix-tab', `${fam.root} (${famMeaning})`);
+      btn.type = 'button';
+      btn.role = 'tab';
+      btn.dataset.root = fam.root;
+      btn.addEventListener('click', () => {
+        activeRoot = fam.root;
+        renderFamily();
+      });
+      tabsEl.appendChild(btn);
+    });
+  };
+
   const renderFamily = () => {
     const fam = PREFIX_FAMILIES.find((f) => f.root === activeRoot) || PREFIX_FAMILIES[0];
+    const locFam = tr(`prefixData.${fam.root}`) || {};
+    const famMeaning = locFam.meaning || fam.meaning;
+    const famSummary = locFam.summary || fam.summary;
 
     tabsEl.querySelectorAll('.prefix-tab').forEach((b) => {
       const isActive = b.dataset.root === fam.root;
@@ -1625,13 +1669,13 @@ function initPrefixModule() {
     bannerEl.replaceChildren();
     const left = el('div');
     const title = el('div', 'prefix-root-title');
-    title.appendChild(document.createTextNode('Verbo raíz: '));
+    title.appendChild(document.createTextNode(tr('prefixes.rootPrefix')));
     title.appendChild(el('strong', '', fam.root));
-    title.appendChild(document.createTextNode(` (${fam.meaning})`));
+    title.appendChild(document.createTextNode(` (${famMeaning})`));
     left.appendChild(title);
-    left.appendChild(el('div', 'prefix-root-sub', fam.summary));
+    left.appendChild(el('div', 'prefix-root-sub', famSummary));
 
-    const openRootBtn = el('button', 'btn btn-ghost', `Ver ficha de "${fam.root}"`);
+    const openRootBtn = el('button', 'btn btn-ghost', tr('prefixes.viewCard', { root: fam.root }));
     openRootBtn.type = 'button';
     openRootBtn.addEventListener('click', () => findAndOpenEntry(fam.root));
 
@@ -1640,6 +1684,11 @@ function initPrefixModule() {
 
     gridEl.replaceChildren();
     fam.items.forEach((item) => {
+      const locItem = (locFam.items && locFam.items[item.verb]) || {};
+      const itemMeaning = locItem.meaning || item.meaning;
+      const itemBehavior = locItem.behavior || item.behavior;
+      const itemExEs = locItem.exEs || item.exEs;
+
       const card = el('article', 'prefix-card');
 
       const visual = el('div', 'prefix-visual');
@@ -1652,32 +1701,32 @@ function initPrefixModule() {
         formula.appendChild(el('span', 'hl-verb', item.verb));
       } else {
         formula.appendChild(el('span', 'hl-verb', item.verb));
-        formula.appendChild(el('span', 'dict-pos', ' (raíz)'));
+        formula.appendChild(el('span', 'dict-pos', tr('prefixes.rootTag')));
       }
       visual.appendChild(formula);
       visual.appendChild(buildPrefixIllustration(item.icon));
       card.appendChild(visual);
 
       const info = el('div');
-      info.appendChild(el('div', 'prefix-meaning', item.meaning));
-      info.appendChild(el('div', 'prefix-behavior', item.behavior));
+      info.appendChild(el('div', 'prefix-meaning', itemMeaning));
+      info.appendChild(el('div', 'prefix-behavior', itemBehavior));
       card.appendChild(info);
 
       const exBox = el('div', 'prefix-ex');
       const exDe = el('p', 'prefix-ex-de');
       appendMarkedText(exDe, item.exDe);
       exBox.appendChild(exDe);
-      exBox.appendChild(el('p', 'prefix-ex-es', item.exEs));
+      exBox.appendChild(el('p', 'prefix-ex-es', itemExEs));
       card.appendChild(exBox);
 
       const footer = el('div', 'dict-card-footer');
-      const openBtn = el('button', 'btn-link', 'Ver conjugación →');
+      const openBtn = el('button', 'btn-link', tr('prefixes.viewConj'));
       openBtn.type = 'button';
       openBtn.addEventListener('click', () => findAndOpenEntry(item.verb));
 
-      const audioBtn = el('button', 'audio-btn', 'Oír');
+      const audioBtn = el('button', 'audio-btn', tr('prefixes.hear'));
       audioBtn.type = 'button';
-      audioBtn.setAttribute('aria-label', `Escuchar ${item.verb}`);
+      audioBtn.setAttribute('aria-label', tr('prefixes.hearAria', { word: item.verb }));
       audioBtn.addEventListener('click', () => speakGerman(`${item.verb}. ${item.exDe}`));
 
       footer.appendChild(openBtn);
@@ -1687,22 +1736,19 @@ function initPrefixModule() {
     });
   };
 
-  PREFIX_FAMILIES.forEach((fam) => {
-    const btn = el('button', 'prefix-tab', `${fam.root} (${fam.meaning})`);
-    btn.type = 'button';
-    btn.role = 'tab';
-    btn.dataset.root = fam.root;
-    btn.addEventListener('click', () => {
-      activeRoot = fam.root;
-      renderFamily();
-    });
-    tabsEl.appendChild(btn);
-  });
+  refreshPrefixesUI = () => {
+    renderTabs();
+    renderFamily();
+  };
 
-  renderFamily();
+  refreshPrefixesUI();
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  if (window.ALEMAN_I18N) {
+    window.ALEMAN_I18N.applyDomTranslations();
+  }
+
   loadSavedScore();
   loadStudyMap();
   updateScoreUI();
@@ -1712,12 +1758,39 @@ document.addEventListener('DOMContentLoaded', () => {
   initPrefixModule();
   initDictionaryUI();
 
+  const refreshDynamicLanguageUI = () => {
+    if (window.ALEMAN_I18N) window.ALEMAN_I18N.applyDomTranslations();
+    populateVoiceSelector();
+    renderHeroCard();
+    renderPracticeGrid();
+    if (typeof refreshPrefixesUI === 'function') refreshPrefixesUI();
+    renderDictionaryResults();
+    const recallBtn = document.getElementById('recallToggle');
+    if (recallBtn) {
+      recallBtn.textContent = filters.hideMeanings ? tr('dict.showMeanings') : tr('dict.hideMeanings');
+    }
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const tBtn = document.getElementById('themeToggle');
+    if (tBtn) tBtn.setAttribute('aria-label', isDark ? tr('nav.themeLight') : tr('nav.themeDark'));
+  };
+
+  const langSwitcher = document.getElementById('langSwitcher');
+  if (langSwitcher && window.ALEMAN_I18N) {
+    langSwitcher.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        window.ALEMAN_I18N.setLanguage(btn.dataset.lang, true);
+        refreshDynamicLanguageUI();
+      });
+    });
+    window.ALEMAN_I18N.detectEdgeRegion(refreshDynamicLanguageUI);
+  }
+
   const themeToggle = document.getElementById('themeToggle');
   const applyTheme = (theme) => {
     const isDark = theme === 'dark';
     document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
     if (themeToggle) {
-      themeToggle.setAttribute('aria-label', isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+      themeToggle.setAttribute('aria-label', isDark ? tr('nav.themeLight') : tr('nav.themeDark'));
     }
   };
 
@@ -1783,7 +1856,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       setFeedbackNode(
         feedback,
-        guess === item.article ? 'Correcto: ' : `No es ${guess}; es `,
+        guess === item.article ? tr('hero.feedbackCorrect') : tr('hero.feedbackWrongPrefix', { guess }),
         item.article,
         item.word,
         '.'

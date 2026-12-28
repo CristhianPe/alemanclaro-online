@@ -1,0 +1,19 @@
+# Carpetas locales ajenas al proyecto web público
+android/
+entrevista-aleman/
+frontend/
+*.apk
+scripts/copy_to_tablet.ps1
+
+# Entorno, cachés y sistema
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.env
+.env.*
+.DS_Store
+Thumbs.db
+desktop.ini
+node_modules/

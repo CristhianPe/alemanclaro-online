@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>alemanclaro.online — Alemán claro para hispanohablantes (A1–B1)</title>
+  <meta name="description" content="Plataforma gratuita para aprender alemán de A1 a B1 sin registros ni relleno. Diccionario didáctico, artículos por color, declinaciones visuales y práctica directa." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261228c" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand" aria-label="alemanclaro.online inicio">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>alemanclaro.online</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Abrir menú">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+      </button>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Navegación principal">
+        <a href="#contrastes">Contrastes</a>
+        <a href="#prefijos">Prefijos</a>
+        <a href="#diccionario">Diccionario</a>
+        <a href="#gramatica">Gramática</a>
+        <a href="#flashcards">Flashcards</a>
+        <a href="#guias">Guías</a>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar a modo oscuro" title="Cambiar tema">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+        <button type="button" class="btn btn-nav" id="myReviewBtn">Mi repaso (<span id="savedCountBadge">0</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero asimétrico con buscador protagonista -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow eyebrow-pill">Alemán A1 – B1 · Sin cuentas ni suscripciones</p>
+          <h1>Alemán claro, <span class="hero-highlight">directo al grano</span> y sin rodeos.</h1>
+          <p class="lead">
+            Si alguna vez te quedaste en blanco dudando entre <strong>der</strong>, <strong>die</strong> o <strong>das</strong> en el súper o en una cita médica, esta web es para ti. Busca sin preocuparte por tildes ni diéresis y practica en segundos.
+          </p>
+
+          <!-- Buscador protagonista -->
+          <form class="hero-search-form" id="heroSearchForm" role="search" aria-label="Buscar en el diccionario alemán-español">
+            <label class="sr-only" for="heroSearchInput">Buscar palabra en alemán o español</label>
+            <input
+              type="search"
+              id="heroSearchInput"
+              class="hero-search-input"
+              maxlength="40"
+              placeholder="Busca palabra (anrufen, mesa, uber)..."
+              autocomplete="off"
+            />
+            <button type="submit" class="btn btn-primary">Buscar</button>
+          </form>
+
+          <div class="quick-examples" aria-label="Ejemplos rápidos para probar">
+            <span class="quick-label">Prueba rápida:</span>
+            <button type="button" class="quick-chip" data-quick="anrufen">anrufen</button>
+            <button type="button" class="quick-chip" data-quick="Tisch">der Tisch</button>
+            <button type="button" class="quick-chip" data-quick="bekommen">bekommen</button>
+            <button type="button" class="quick-chip" data-quick="weil">weil</button>
+          </div>
+
+          <div class="legend-strip" aria-label="Código de color de artículos">
+            <span class="legend-item"><i class="dot dot-der"></i><strong>der</strong> masculino</span>
+            <span class="legend-item"><i class="dot dot-die"></i><strong>die</strong> femenino / plural</span>
+            <span class="legend-item"><i class="dot dot-das"></i><strong>das</strong> neutro</span>
+          </div>
+        </div>
+
+        <!-- Tarjeta interactiva REAL en el Hero -->
+        <div class="hero-card-wrap">
+          <div class="practice-widget" aria-label="Tarjeta de práctica rápida">
+            <div class="widget-top">
+              <span class="widget-label" id="heroCardLevel">A1 · Sustantivo</span>
+              <div class="widget-top-actions">
+                <button type="button" class="audio-btn" id="heroAudioBtn" aria-label="Escuchar pronunciación en alemán" title="Escuchar (de-DE)">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                  </svg>
+                  <span>Escuchar</span>
+                </button>
+                <span class="widget-counter" id="heroCardCounter">1 / 6</span>
+              </div>
+            </div>
+
+            <div class="flashcard-stage">
+              <button type="button" class="flashcard" id="heroFlashcard" aria-pressed="false" aria-label="Voltear tarjeta de vocabulario">
+                <div class="flashcard-face flashcard-front">
+                  <span class="card-hint">¿Cuál es su artículo? Haz clic para voltear</span>
+                  <div class="word-main" id="heroWordFront">Tisch</div>
+                  <div class="word-meaning-preview" id="heroMeaningFront">la mesa</div>
+                </div>
+                <div class="flashcard-face flashcard-back">
+                  <div class="article-pill" id="heroArticlePill">der</div>
+                  <div class="word-back-title">
+                    <span id="heroArticleWord" class="art-text-der">der</span>
+                    <span id="heroWordBack">Tisch</span>
+                  </div>
+                  <p class="word-plural" id="heroPlural">Plural: <strong>die Tische</strong></p>
+                  <div class="word-example">
+                    <p class="ex-de" id="heroExDe">Der Tisch ist aus Holz.</p>
+                    <p class="ex-es" id="heroExEs">La mesa es de madera.</p>
+                  </div>
+                </div>
+              </button>
+            </div>
+
+            <div class="quiz-strip" aria-label="Comprobar artículo">
+              <span class="quiz-prompt">Elige el artículo:</span>
+              <div class="quiz-buttons">
+                <button type="button" class="art-btn art-btn-der" data-guess="der">der</button>
+                <button type="button" class="art-btn art-btn-die" data-guess="die">die</button>
+                <button type="button" class="art-btn art-btn-das" data-guess="das">das</button>
+              </div>
+            </div>
+            <p class="quiz-feedback" id="heroFeedback" aria-live="polite"></p>
+
+            <div class="widget-footer">
+              <button type="button" class="btn-link" id="heroPrev">Anterior</button>
+              <button type="button" class="btn-link" id="heroFlipBtn">Voltear tarjeta</button>
+              <button type="button" class="btn-link" id="heroNext">Siguiente</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bloque editorial de contraste A vs B en formato Mapa Mental -->
+    <section class="section" id="contrastes">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Errores típicos al hablar</p>
+          <h2>Palabras que en español suenan igual, pero en alemán cambian todo</h2>
+          <p class="section-sub">Cuatro mapas visuales para dejar de traducir palabra por palabra. Pulsa cualquier verbo para abrir su ficha completa.</p>
+        </div>
+
+        <div class="mindmap-grid">
+          <!-- Mapa 1: wissen / kennen / können -->
+          <article class="mindmap-card">
+            <div class="mindmap-center">
+              <span class="mindmap-center-tag">Mapa 1</span>
+              <h3>“Saber / Conocer”</h3>
+            </div>
+            <svg class="mindmap-lines" viewBox="0 0 360 28" aria-hidden="true">
+              <path d="M180 0 V12 M55 12 H305 M55 12 V28 M180 12 V28 M305 12 V28" fill="none" stroke="currentColor" stroke-width="1.5" />
+            </svg>
+            <div class="mindmap-branches cols-3">
+              <div class="mm-node">
+                <button type="button" class="contrast-link" data-quick="wissen">wissen</button>
+                <span class="mm-rule">Datos / hechos</span>
+                <p class="mm-ex">Ich <strong>weiß</strong>, wo er wohnt.</p>
+              </div>
+              <div class="mm-node">
+                <button type="button" class="contrast-link" data-quick="kennen">kennen</button>
+                <span class="mm-rule">Personas / lugares</span>
+                <p class="mm-ex">Ich <strong>kenne</strong> deinen Bruder.</p>
+              </div>
+              <div class="mm-node">
+                <button type="button" class="contrast-link" data-quick="können">können</button>
+                <span class="mm-rule">Habilidad aprendida</span>
+                <p class="mm-ex">Ich <strong>kann</strong> Deutsch.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Mapa 2: legen / liegen / stellen / stehen -->
+          <article class="mindmap-card">
+            <div class="mindmap-center">
+              <span class="mindmap-center-tag">Mapa 2</span>
+              <h3>“Poner vs. Estar ubicado”</h3>
+            </div>
+            <svg class="mindmap-lines" viewBox="0 0 360 28" aria-hidden="true">
+              <path d="M180 0 V12 M90 12 H270 M90 12 V28 M270 12 V28" fill="none" stroke="currentColor" stroke-width="1.5" />
+            </svg>
+            <div class="mindmap-branches cols-2">
+              <div class="mm-node">
+                <div class="mm-pair">
+                  <button type="button" class="contrast-link" data-quick="legen">legen <span class="case-badge case-akk">Akk</span></button>
+                  <button type="button" class="contrast-link" data-quick="stellen">stellen <span class="case-badge case-akk">Akk</span></button>
+                </div>
+                <span class="mm-rule">Movimiento (¿a dónde?)</span>
+                <p class="mm-ex">auf <span class="hl-blue">den Tisch</span> (horizontal / vertical)</p>
+              </div>
+              <div class="mm-node">
+                <div class="mm-pair">
+                  <button type="button" class="contrast-link" data-quick="liegen">liegen <span class="case-badge case-dat">Dat</span></button>
+                  <button type="button" class="contrast-link" data-quick="stehen">stehen <span class="case-badge case-dat">Dat</span></button>
+                </div>
+                <span class="mm-rule">Reposo (¿dónde está?)</span>
+                <p class="mm-ex">auf <span class="hl-red">dem Tisch</span> (ya colocado)</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Mapa 3: kommen / ankommen / bekommen -->
+          <article class="mindmap-card">
+            <div class="mindmap-center">
+              <span class="mindmap-center-tag">Mapa 3</span>
+              <h3>“Venir / Llegar / Recibir”</h3>
+            </div>
+            <svg class="mindmap-lines" viewBox="0 0 360 28" aria-hidden="true">
+              <path d="M180 0 V12 M55 12 H305 M55 12 V28 M180 12 V28 M305 12 V28" fill="none" stroke="currentColor" stroke-width="1.5" />
+            </svg>
+            <div class="mindmap-branches cols-3">
+              <div class="mm-node">
+                <button type="button" class="contrast-link" data-quick="kommen">kommen</button>
+                <span class="mm-rule">Venir / origen</span>
+                <p class="mm-ex">Ich <strong>komme</strong> aus Spanien.</p>
+              </div>
+              <div class="mm-node">
+                <button type="button" class="contrast-link" data-quick="ankommen">ankommen</button>
+                <span class="mm-rule">Llegar a destino</span>
+                <p class="mm-ex">Der Zug kommt um 8 <span class="hl-blue">an</span>.</p>
+              </div>
+              <div class="mm-node">
+                <button type="button" class="contrast-link" data-quick="bekommen">bekommen</button>
+                <span class="mm-rule">Recibir (falso amigo)</span>
+                <p class="mm-ex">Ich <strong>bekomme</strong> eine E-Mail.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Mapa 4: wohnen / leben / mieten / vermieten -->
+          <article class="mindmap-card">
+            <div class="mindmap-center">
+              <span class="mindmap-center-tag">Mapa 4</span>
+              <h3>“Vivir y Alquilar”</h3>
+            </div>
+            <svg class="mindmap-lines" viewBox="0 0 360 28" aria-hidden="true">
+              <path d="M180 0 V12 M90 12 H270 M90 12 V28 M270 12 V28" fill="none" stroke="currentColor" stroke-width="1.5" />
+            </svg>
+            <div class="mindmap-branches cols-2">
+              <div class="mm-node">
+                <div class="mm-pair">
+                  <button type="button" class="contrast-link" data-quick="wohnen">wohnen</button>
+                  <button type="button" class="contrast-link" data-quick="leben">leben</button>
+                </div>
+                <span class="mm-rule">Domicilio vs. vida</span>
+                <p class="mm-ex">in einer Wohnung <strong>wohnen</strong> · gesund <strong>leben</strong></p>
+              </div>
+              <div class="mm-node">
+                <div class="mm-pair">
+                  <button type="button" class="contrast-link" data-quick="mieten">mieten</button>
+                  <button type="button" class="contrast-link" data-quick="vermieten">vermieten</button>
+                </div>
+                <span class="mm-rule">Inquilino vs. dueño</span>
+                <p class="mm-ex">Ich <strong>miete</strong> (alquilo) · Der Chef <strong>vermietet</strong> (arrienda)</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Módulo de Precisión Léxica: Verbos y Prefijos -->
+    <section class="section section-alt" id="prefijos">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Un verbo, varios sentidos</p>
+          <h2>Cómo un prefijo cambia por completo la acción</h2>
+          <p class="section-sub">En alemán no hace falta memorizar mil verbos sueltos: entiendes la raíz y ves qué aporta <strong>an-</strong>, <strong>aus-</strong>, <strong>ein-</strong>, <strong>mit-</strong>, <strong>um-</strong>, <strong>be-</strong> o <strong>ver-</strong>.</p>
+        </div>
+
+        <div class="prefix-shell">
+          <div class="prefix-tabs" id="prefixTabs" role="tablist" aria-label="Seleccionar verbo raíz"></div>
+          <div class="prefix-root-banner" id="prefixRootBanner"></div>
+          <div class="prefix-grid" id="prefixGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Diccionario interactivo con filtros cruzados -->
+    <section class="section" id="diccionario">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">16,783 palabras a mano</p>
+          <h2>Diccionario práctico por nivel, tema y repaso</h2>
+          <p class="section-sub">Filtra lo que necesitas hoy, oculta los significados para ponerte a prueba y guarda tus dudas en tu lista personal.</p>
+        </div>
+
+        <div class="dict-shell">
+          <div class="dict-controls">
+            <label class="dict-filter-wrap">
+              <span class="sr-only">Buscar palabra en alemán o español</span>
+              <input
+                type="search"
+                id="dictFilterInput"
+                class="dict-input"
+                maxlength="40"
+                placeholder="Buscar alemán o español..."
+                autocomplete="off"
+              />
+            </label>
+            <button type="button" class="filter-btn" id="recallToggle" aria-pressed="false">Ocultar significados</button>
+            <button type="button" class="btn-link" id="clearFiltersBtn">Limpiar filtros</button>
+          </div>
+
+          <div class="cross-filters" aria-label="Filtros combinables">
+            <label class="cf-item">
+              <span>Nivel</span>
+              <select id="filterLevel" class="cf-select">
+                <option value="all">Todos</option>
+                <option value="A1">A1 (Esenciales)</option>
+                <option value="A2">A2 (Esenciales)</option>
+              </select>
+            </label>
+            <label class="cf-item">
+              <span>Categoría</span>
+              <select id="filterPos" class="cf-select">
+                <option value="all">Todas</option>
+                <option value="NOUN">Sustantivos</option>
+                <option value="VERB">Verbos</option>
+                <option value="ADJ">Adjetivos</option>
+                <option value="WORD">Conectores / Otros</option>
+              </select>
+            </label>
+            <label class="cf-item">
+              <span>Tema</span>
+              <select id="filterTopic" class="cf-select">
+                <option value="all">Todos</option>
+                <option value="Vida diaria">Vida diaria</option>
+                <option value="Trabajo">Trabajo</option>
+                <option value="Viajes">Viajes</option>
+                <option value="Vivienda">Vivienda</option>
+                <option value="Comida">Comida</option>
+                <option value="Salud">Salud</option>
+                <option value="Estudio">Estudio</option>
+              </select>
+            </label>
+            <label class="cf-item">
+              <span>Registro</span>
+              <select id="filterRegister" class="cf-select">
+                <option value="all">Todos</option>
+                <option value="Estándar">Estándar</option>
+                <option value="Formal">Formal</option>
+                <option value="Coloquial">Coloquial</option>
+              </select>
+            </label>
+            <label class="cf-item">
+              <span>Estado</span>
+              <select id="filterState" class="cf-select">
+                <option value="all">Todos</option>
+                <option value="saved">Guardadas / Repaso</option>
+                <option value="mastered">Dominadas</option>
+                <option value="new">Nuevas (sin marcar)</option>
+              </select>
+            </label>
+            <label class="cf-item">
+              <span>Voz alemana</span>
+              <select id="voiceSelect" class="cf-select" aria-label="Seleccionar sintetizador de voz alemán">
+                <option value="">Automática (de-DE)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="dict-letters" id="dictLetters" role="group" aria-label="Explorar diccionario por letra inicial"></div>
+
+          <p class="dict-status" id="dictStatus" aria-live="polite">Cargando palabras...</p>
+
+          <div class="dict-grid" id="dictResults"></div>
+
+          <div class="dict-more-wrap">
+            <button type="button" class="btn btn-ghost" id="dictMoreBtn" hidden>Mostrar más resultados</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cómo está pensado -->
+    <section class="section" id="por-que-funciona">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Cómo está pensado</p>
+          <h2>Menos teoría suelta, más memoria visual</h2>
+          <p class="section-sub">Tres reglas prácticas para no olvidar al día siguiente lo que estudias hoy.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="16" height="16" rx="2" />
+                <line x1="9" y1="4" x2="9" y2="20" />
+              </svg>
+            </div>
+            <h3>Cada género con su color</h3>
+            <p>Memorizar <em>Tisch</em> sin saber si es <strong>der</strong>, <strong>die</strong> o <strong>das</strong> te hace dudar al hablar. Aquí asocias azul (der), rojo (die) y verde (das) desde el primer minuto.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 7h16M4 12h16M4 17h10" />
+              </svg>
+            </div>
+            <h3>Acusativo azul, Dativo rojo</h3>
+            <p>Sin definiciones largas de libro de texto. Ves qué caso exige cada verbo directamente dentro de una frase real de uso diario.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v12m0 0l-4-4m4 4l4-4" />
+                <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+              </svg>
+            </div>
+            <h3>Abres y estudias, sin registros</h3>
+            <p>Sin formularios ni contraseñas. Tu lista de repaso y tus aciertos se quedan guardados en tu propio dispositivo.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Módulo interactivo inicial de práctica -->
+    <section class="section section-alt" id="flashcards">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Práctica activa</p>
+          <h2>Módulo de artículos y vocabulario</h2>
+          <p class="section-sub">Filtra por nivel, evalúa tu memoria y guarda tu progreso localmente en este dispositivo.</p>
+        </div>
+
+        <div class="practice-shell">
+          <div class="practice-toolbar">
+            <div class="filter-group" role="group" aria-label="Filtrar por nivel">
+              <button type="button" class="filter-btn is-active" data-level="all">Todos</button>
+              <button type="button" class="filter-btn" data-level="A1">A1</button>
+              <button type="button" class="filter-btn" data-level="A2">A2</button>
+              <button type="button" class="filter-btn" data-level="B1">B1</button>
+            </div>
+            <div class="score-readout">
+              Aciertos en sesión: <strong id="sessionScore">0</strong> / <span id="sessionTotal">0</span>
+            </div>
+          </div>
+
+          <div class="practice-grid" id="practiceGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabla rápida de gramática visual -->
+    <section class="section" id="gramatica">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Referencia rápida</p>
+          <h2>Declinación de artículos definidos</h2>
+          <p class="section-sub">El mapa esencial que usarás en A1, A2 y B1. Observa cómo solo cambian unas pocas casillas clave.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="grammar-table">
+            <thead>
+              <tr>
+                <th>Caso</th>
+                <th>Función en español</th>
+                <th class="col-der">Masculino (der)</th>
+                <th class="col-die">Femenino (die)</th>
+                <th class="col-das">Neutro (das)</th>
+                <th>Plural (die)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Nominativo</strong></td>
+                <td>Sujeto (quién hace la acción)</td>
+                <td><span class="tag tag-der">der</span></td>
+                <td><span class="tag tag-die">die</span></td>
+                <td><span class="tag tag-das">das</span></td>
+                <td><span class="tag tag-die">die</span></td>
+              </tr>
+              <tr>
+                <td><span class="case-badge case-akk">Acusativo</span></td>
+                <td>Objeto directo (qué / a quién)</td>
+                <td><span class="tag tag-der">den</span></td>
+                <td><span class="tag tag-die">die</span></td>
+                <td><span class="tag tag-das">das</span></td>
+                <td><span class="tag tag-die">die</span></td>
+              </tr>
+              <tr>
+                <td><span class="case-badge case-dat">Dativo</span></td>
+                <td>Objeto indirecto (a / para quién)</td>
+                <td><span class="tag tag-der">dem</span></td>
+                <td><span class="tag tag-die">der</span></td>
+                <td><span class="tag tag-das">dem</span></td>
+                <td><span class="tag tag-die">den (+n)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="section-subhead">
+          <h3>Tiempos verbales principales</h3>
+          <p class="section-sub">Cómo cambian los verbos según el tiempo: presente habitual (<em>Präsens</em>), pasado escrito o de verbos clave (<em>Präteritum</em>) y pasado hablado (<em>Perfekt</em> con <em>haben</em> o <em>sein</em>).</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="grammar-table">
+            <thead>
+              <tr>
+                <th>Tipo de verbo</th>
+                <th>Infinitivo</th>
+                <th>Präsens (ich · du · er/sie)</th>
+                <th>Präteritum</th>
+                <th>Perfekt (aux + Partizip II)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Regular</strong></td>
+                <td>machen <span class="muted">(hacer)</span></td>
+                <td>mache · machst · macht</td>
+                <td>machte</td>
+                <td><strong>hat</strong> gemacht</td>
+              </tr>
+              <tr>
+                <td><strong>Irregular (cambio vocálico)</strong></td>
+                <td>lesen <span class="muted">(leer)</span></td>
+                <td>lese · <strong>liest</strong> · <strong>liest</strong></td>
+                <td>las</td>
+                <td><strong>hat</strong> gelesen</td>
+              </tr>
+              <tr>
+                <td><strong>Separable + movimiento</strong></td>
+                <td>aufstehen <span class="muted">(levantarse)</span></td>
+                <td>stehe <strong>auf</strong> · stehst <strong>auf</strong> · steht <strong>auf</strong></td>
+                <td>stand auf</td>
+                <td><strong>ist</strong> aufgestanden</td>
+              </tr>
+              <tr>
+                <td><strong>Verbo de estado</strong></td>
+                <td>sein <span class="muted">(ser / estar)</span></td>
+                <td>bin · bist · ist</td>
+                <td>war</td>
+                <td><strong>ist</strong> gewesen</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Despliegue de ficha detallada (Verbo, Sustantivo o Vocabulario) -->
+    <dialog class="word-modal" id="wordModal" aria-labelledby="modalWordTitle">
+      <div class="word-modal-inner">
+        <div class="word-modal-head">
+          <div class="word-modal-badges" id="modalBadges"></div>
+          <div class="modal-head-actions">
+            <button type="button" class="audio-btn" id="modalAudioBtn" aria-label="Escuchar pronunciación en alemán">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              </svg>
+              <span>Escuchar</span>
+            </button>
+            <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Cerrar ficha">Cerrar</button>
+          </div>
+        </div>
+        <div class="modal-title-row">
+          <div>
+            <h3 id="modalWordTitle" class="word-modal-title"></h3>
+            <p id="modalWordIpa" class="word-modal-ipa" hidden></p>
+          </div>
+          <div class="state-switcher" id="modalStateSwitcher" role="group" aria-label="Estado de aprendizaje"></div>
+        </div>
+        <div id="modalWordMeaning" class="word-modal-meaning"></div>
+        <div id="modalBody" class="word-modal-body"></div>
+      </div>
+    </dialog>
+
+    <!-- Ruta por niveles -->
+    <section class="section section-alt" id="guias">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Ruta por niveles · A1 a B1</p>
+          <h2>Qué vas a dominar en cada etapa</h2>
+          <p class="section-sub">Tres bloques ordenados para pasar de pedir un café y hacer trámites básicos a desenvolverte en el trabajo.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card module-card">
+            <div class="module-meta">
+              <span class="level-badge lvl-a1">Nivel A1</span>
+              <span class="module-hours">12 guías · 400 términos</span>
+            </div>
+            <h3>Defenderte en el día a día</h3>
+            <p>Pronunciación, verbo en segunda posición, artículos cotidianos, compras, citas médicas y trámites iniciales.</p>
+            <ul class="clean-list">
+              <li>Presente y verbos separables</li>
+              <li>Acusativo con <em>haben</em> y <em>brauchen</em></li>
+              <li>Frases clave para empezar desde cero</li>
+            </ul>
+          </article>
+
+          <article class="card module-card">
+            <div class="module-meta">
+              <span class="level-badge lvl-a2">Nivel A2</span>
+              <span class="module-hours">14 guías · 200 términos</span>
+            </div>
+            <h3>Conversación real y pasado</h3>
+            <p>Contar lo que hiciste ayer con naturalidad, explicar motivos y entender situaciones en la oficina o buscando piso.</p>
+            <ul class="clean-list">
+              <li><em>Perfekt</em> hablado y <em>Präteritum</em> clave</li>
+              <li>Preposiciones con dativo y acusativo</li>
+              <li>Oraciones con <em>weil</em>, <em>dass</em> y <em>wenn</em></li>
+            </ul>
+          </article>
+
+          <article class="card module-card">
+            <div class="module-meta">
+              <span class="level-badge lvl-b1">Nivel B1</span>
+              <span class="module-hours">16 guías · en preparación</span>
+            </div>
+            <h3>Soltura y examen oficial</h3>
+            <p>Argumentar opiniones, redactar correos formales y dominar las estructuras que evalúan los exámenes Goethe y telc B1.</p>
+            <ul class="clean-list">
+              <li>Oraciones de relativo y voz pasiva</li>
+              <li><em>Konjunktiv II</em> para cortesía e hipótesis</li>
+              <li>Plantillas de correos y conectores</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Plan Free + Premium 2 € / 10 € -->
+    <section class="section" id="recursos-pro">
+      <div class="container">
+        <div class="support-box">
+          <div class="support-copy">
+            <p class="eyebrow">Gratis en la web · Kits de pago único</p>
+            <h2>La web es gratuita siempre. Si lo quieres en papel o sin conexión, elige un kit.</h2>
+            <p>
+              Todo el diccionario (16,783 palabras), los mapas mentales, las tablas, el audio y tu lista de repaso son gratis en el navegador. Los kits financiables de <strong>2 €</strong> y <strong>10 €</strong> mantienen el proyecto sin anuncios ni suscripciones.
+            </p>
+            <ul class="clean-list">
+              <li><strong>Gratis (0 €):</strong> web completa online + lista personal en tu dispositivo.</li>
+              <li><strong>Pago único:</strong> descargas una vez y es tuyo para siempre.</li>
+            </ul>
+          </div>
+          <div class="support-offers">
+            <div class="offer-row">
+              <div class="offer-head">
+                <h3>Chuleta Rápida A1–A2 + Mazos Anki</h3>
+                <span class="price-pill">2 €</span>
+              </div>
+              <p>Para empezar hoy por menos de lo que cuesta un café: PDF de bolsillo (artículos por color, Acusativo vs. Dativo y 50 verbos clave) + archivo Anki/CSV con las 400 palabras A1.</p>
+              <a href="https://alemanclaro.gumroad.com/l/chuleta-2" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Descargar pack · 2 €</a>
+            </div>
+            <div class="offer-row is-featured-offer">
+              <div class="offer-head">
+                <h3>Kit Completo Offline A1–B1</h3>
+                <span class="price-pill is-gold">10 €</span>
+              </div>
+              <p>Cuaderno completo en <strong>PDF imprimible + web HTML 100 % offline</strong> (para estudiar en el tren o sin cobertura), los 604 términos A1–A2, 172 verbos conjugados, mazos Anki completos y plantillas de correos en Alemania.</p>
+              <a href="https://alemanclaro.gumroad.com/l/kit-completo-10" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Obtener kit completo · 10 €</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>alemanclaro.online</strong>
+        <span>Alemán práctico para hispanohablantes · A1 a B1</span>
+      </div>
+      <div class="footer-links">
+        <a href="#diccionario">Diccionario</a>
+        <a href="#contrastes">Contrastes</a>
+        <a href="#gramatica">Gramática</a>
+        <a href="#flashcards">Flashcards</a>
+        <a href="#recursos-pro">Kits offline</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js?v=20261228" defer></script>
+</body>
+</html>
